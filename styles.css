@@ -15,6 +15,7 @@
   --accent: #d8d2c4;
   --accent-ink: #0b0c0e;
   --success: #8fd3a6;
+  --warning: #e6c07b;
 
   --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
@@ -449,6 +450,11 @@ h3 {
 .status-implemented {
   color: var(--success);
   border-color: rgb(143 211 166 / 45%);
+}
+
+.status-experimental {
+  color: var(--warning);
+  border-color: rgb(230 192 123 / 45%);
 }
 
 .status-planned {
