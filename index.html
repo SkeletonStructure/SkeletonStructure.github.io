@@ -68,7 +68,7 @@
 <span class="code-keyword">await</span> <span class="code-function">startApplication</span>({
   compose: <span class="code-function">createM8Composition</span>
 });</pre>
-          <figcaption class="panel-caption">Simplified from the v0.2.0 startup API. See the repository docs for the full interface.</figcaption>
+          <figcaption class="panel-caption">Simplified from the v0.3.0 startup API. See the repository docs for the full interface.</figcaption>
         </figure>
       </div>
     </section>
@@ -154,7 +154,7 @@
         </ol>
         <p class="footnote">
           Module enabling, public APIs, generated SDKs, the module registry, and the shared application
-          runtime are implemented in v0.2.0. Migration readiness is opt-in; startup never auto-migrates.
+          runtime are implemented in v0.3.0. Migration readiness is opt-in; startup never auto-migrates.
         </p>
       </div>
     </section>
@@ -164,7 +164,7 @@
         <p class="eyebrow">Modular architecture</p>
         <h2 id="modules-title">Build with what exists. Know what is included.</h2>
         <p class="section-intro">
-          The status below reflects the released v0.2.0 backend, not a promise that the full platform is complete.
+          The status below reflects the released v0.3.0 backend, not a promise that the full platform is complete.
           The v0.1.0 contract remains the frozen compatibility baseline.
         </p>
 
@@ -185,10 +185,10 @@
           </article>
           <article class="module module-implemented">
             <div class="module-head">
-              <h3>Backend foundation v0.2.0</h3>
-              <span class="status status-implemented">v0.2.0</span>
+              <h3>Backend foundation v0.3.0</h3>
+              <span class="status status-implemented">v0.3.0</span>
             </div>
-            <p>Source-distributed modular backend with M11 hardening and M12 runtime work. <a href="https://github.com/SkeletonStructure/Skeleton/releases/tag/v0.2.0">View release notes <span aria-hidden="true">↗</span></a></p>
+            <p>Source-distributed modular backend with M13 operations and migration safety plus M14 reusable engine capabilities. <a href="https://github.com/SkeletonStructure/Skeleton/releases/tag/v0.3.0">View release notes <span aria-hidden="true">↗</span></a></p>
           </article>
           <article class="module module-implemented">
             <div class="module-head">
@@ -241,17 +241,59 @@
           </article>
           <article class="module module-implemented">
             <div class="module-head">
-              <h3>Security and operations</h3>
-              <span class="status status-implemented">M11</span>
+              <h3>Jobs</h3>
+              <span class="status status-implemented">M14</span>
             </div>
-            <p>Redacted structured logs, fail-closed shared rate limiting, append-only audit events, and bounded graceful shutdown.</p>
+            <p>PostgreSQL-backed at-least-once queue with leases, idempotency keys, retries, dead states, and an optional in-process worker.</p>
+          </article>
+          <article class="module module-implemented">
+            <div class="module-head">
+              <h3>Email</h3>
+              <span class="status status-implemented">M14</span>
+            </div>
+            <p>Canonical provider port with console, test-only memory, and explicit HTTP relay adapters. No SMTP dependency or provider SDK.</p>
+          </article>
+          <article class="module module-implemented">
+            <div class="module-head">
+              <h3>Object storage</h3>
+              <span class="status status-implemented">M14</span>
+            </div>
+            <p>Memory and local adapters with key, metadata, content-type and size validation. Upload and download routes stay application-owned.</p>
+          </article>
+          <article class="module module-implemented">
+            <div class="module-head">
+              <h3>Notifications</h3>
+              <span class="status status-experimental">Experimental</span>
+            </div>
+            <p>Disabled-by-default, principal-scoped in-app notifications with read state, deduplication, and cursor pagination.</p>
+          </article>
+          <article class="module module-implemented">
+            <div class="module-head">
+              <h3>Payments</h3>
+              <span class="status status-experimental">Experimental</span>
+            </div>
+            <p>Owner-scoped, idempotent payment intents and HMAC-SHA256 verified webhooks through an application-supplied provider. No card data, refunds, or shipped webhook route.</p>
+          </article>
+          <article class="module module-implemented">
+            <div class="module-head">
+              <h3>Backup and restore</h3>
+              <span class="status status-implemented">M13</span>
+            </div>
+            <p>Operator-only CLI for PostgreSQL 16 backups, archive and checksum verification, and guarded restore into an explicit empty target.</p>
+          </article>
+          <article class="module module-implemented">
+            <div class="module-head">
+              <h3>Security and operations</h3>
+              <span class="status status-implemented">M11–M13</span>
+            </div>
+            <p>Redacted structured logs, fail-closed shared rate limiting, append-only audit events, bounded graceful shutdown, and gap-aware migration reconciliation.</p>
           </article>
           <article class="module module-implemented">
             <div class="module-head">
               <h3>Application runtime</h3>
-              <span class="status status-implemented">M12</span>
+              <span class="status status-implemented">M12–M14</span>
             </div>
-            <p>Shared startup and migration helpers, a minimal starter template, and opt-in migration readiness.</p>
+            <p>Shared startup and migration helpers, a minimal starter template, opt-in migration readiness, and optional background-worker lifecycle.</p>
           </article>
           <article class="module module-implemented">
             <div class="module-head">
@@ -279,7 +321,7 @@
           <dl class="facts">
             <div>
               <dt>Current release</dt>
-              <dd>v0.2.0</dd>
+              <dd>v0.3.0</dd>
             </div>
             <div>
               <dt>Compatibility baseline</dt>
@@ -309,30 +351,38 @@
     <section class="section section-alt" id="status" aria-labelledby="status-title">
       <div class="container">
         <p class="eyebrow">Project status</p>
-        <h2 id="status-title">Latest release v0.2.0. Still under active development.</h2>
+        <h2 id="status-title">Latest release v0.3.0. Still under active development.</h2>
         <div class="status-panel">
           <p>
-            SkeletonStructure v0.2.0 is the current release. It keeps the v0.1.0 compatibility
-            baseline intact and adds M11 security and operational hardening (shared rate limiting,
-            persistent audit events, structured logs, graceful shutdown) and M12 application-runtime
-            work (shared startup and migration helpers, opt-in migration readiness, and a minimal
-            starter template). It includes the modular backend, six shared modules, an
-            OpenAPI-derived SDK, and the e-commerce demonstration. It is not a hosted platform and
-            is not claimed to be production-ready beyond its tested scope.
+            SkeletonStructure v0.3.0 is the current release. It keeps the v0.1.0 compatibility
+            baseline intact and adds M13 production-operations work (gap-aware migration
+            reconciliation, an explicit v0.1.0 → v0.2.0 upgrade regression, operator backup, verify
+            and restore tooling, and deployment, observability and recovery guidance) and M14
+            reusable engine capabilities (a PostgreSQL-backed jobs queue with an optional in-process
+            worker, canonical email adapters, memory and local object storage, experimental
+            notifications and payments, and namespaced audit actions). It includes the modular
+            backend, six core shared modules, two experimental modules, an OpenAPI-derived SDK, and
+            the e-commerce demonstration. It is not a hosted platform and is not claimed to be
+            production-ready beyond its tested scope.
           </p>
           <p>
-            Public routes and configuration defaults are unchanged from v0.1.0; existing databases
-            need the explicit migration step before upgrading. Independent security review and a
-            second maintainer are not in place, and branch protection currently requires no checks
-            or approvals. The restaurant demo, payments, MFA/OAuth/CAPTCHA, real email, multi-tenancy,
-            and production deployment manifests are not implemented.
+            Public API additions are backward compatible, new configuration is additive and inert by
+            default, and the dependency audits now report no known vulnerabilities. Existing
+            databases still need the explicit migration step before upgrading, and operators should
+            take and verify a backup first. Independent security review and a second maintainer are
+            not in place, and branch protection currently requires no checks or approvals. The
+            restaurant demo, MFA/OAuth/CAPTCHA, provider-specific email deliverability, shared
+            upload/download routes, refunds and fulfilment, multi-tenancy, and production deployment
+            manifests are not implemented. Payments are limited to experimental, provider-agnostic
+            intents; applications still own the provider configuration, webhook endpoints, and
+            reconciliation.
           </p>
           <p>
             No template is guaranteed to be free of vulnerabilities. Good defaults lower risk; they
             don’t replace review, testing, and keeping your own project up to date.
           </p>
-          <a class="text-link" href="https://github.com/SkeletonStructure/Skeleton/releases/tag/v0.2.0">
-            Read the v0.2.0 release notes <span aria-hidden="true">↗</span>
+          <a class="text-link" href="https://github.com/SkeletonStructure/Skeleton/releases/tag/v0.3.0">
+            Read the v0.3.0 release notes <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
