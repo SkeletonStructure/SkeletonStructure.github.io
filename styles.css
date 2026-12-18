@@ -36,7 +36,7 @@ a:hover { color: var(--orange); }
 .top { position: sticky; top: 0; z-index: 50; background: rgba(238, 241, 244, .95); border-bottom: 1px solid var(--line); }
 .bar { display: flex; align-items: center; justify-content: space-between; min-height: 3.75rem; gap: 1rem; }
 .brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font: 600 1.15rem var(--serif); }
-.brand i { width: 18px; height: 18px; background: linear-gradient(var(--cobalt) 0 33%, var(--ink) 33% 66%, var(--orange) 66%); }
+.brand-mark { width: 28px; height: 28px; display: block; object-fit: cover; border-radius: 4px; }
 .top ul { display: flex; align-items: center; gap: 1.4rem; list-style: none; margin: 0; padding: 0; font-size: .95rem; }
 .top a { text-decoration: none; }
 .top a:not(.pill):hover { text-decoration: underline; }
